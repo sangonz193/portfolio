@@ -50,6 +50,24 @@ export const projectArtifacts = {
       src: "/project-artifacts/git-nav/cleanup.png",
       alt: "The branch cleanup dialog, listing the branches that match each signal.",
     },
+    {
+      id: "git-nav-phone-graph",
+      name: "Commit graph on a phone.png",
+      src: "/project-artifacts/git-nav/phone-graph.png",
+      alt: "The commit graph on a phone, with each commit's subject above its references.",
+    },
+    {
+      id: "git-nav-phone-branch",
+      name: "Branch details on a phone.png",
+      src: "/project-artifacts/git-nav/phone-branch.png",
+      alt: "The selection sheet for a branch on a phone, listing the commits it is ahead and behind and its actions.",
+    },
+    {
+      id: "git-nav-phone-diff",
+      name: "Diff on a phone.png",
+      src: "/project-artifacts/git-nav/phone-diff.png",
+      alt: "A diff between two tags on a phone.",
+    },
   ],
   "data-loom": [
     {
