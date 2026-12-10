@@ -42,7 +42,7 @@ export const projectArtifacts = {
       id: "git-nav-selection",
       name: "Branch details.png",
       src: "/project-artifacts/git-nav/selection.png",
-      alt: "The selection sheet for a branch, listing its tip, upstream, pull request, the commits it is ahead and behind, and its actions.",
+      alt: "The selection sheet for a branch, listing its tip, upstream, the commits it is ahead and behind, and its actions.",
     },
     {
       id: "git-nav-cleanup",
