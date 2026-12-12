@@ -17,9 +17,15 @@ export const WindowFrameContent = observer((props: Props) => {
   const { resizing } = window
 
   if (content.type === "url") {
+    let href = content.src
+    if (content.translucent) {
+      const url = new URL(href, document.baseURI)
+      url.searchParams.set("translucent", "")
+      href = url.href
+    }
     return (
       <IframeContent
-        href={content.src}
+        href={href}
         moving={moving}
         resizing={resizing}
         window={window}

@@ -8,6 +8,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+import { cn } from "@/lib/cn"
 
 import { isExternalWebsite } from "../is-external-website"
 import { WindowIcon } from "../window-icon"
@@ -34,7 +35,13 @@ export const TopBar = observer(function TopBar({
   const { config } = window
 
   return (
-    <div className="relative h-10 flex-row items-center gap-1 bg-[#11161b] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-white/[0.06]">
+    <div
+      className={cn(
+        "relative h-10 flex-row items-center gap-1",
+        !(config.content.type === "url" && config.content.translucent) &&
+          "bg-[#11161b] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-white/[0.06]",
+      )}
+    >
       <div
         ref={setNodeRef}
         {...listeners}

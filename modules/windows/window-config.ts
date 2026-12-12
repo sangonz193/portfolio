@@ -20,6 +20,7 @@ const _windowConfigSchema = z.object({
     z.object({
       type: z.literal("url"),
       src: z.string(),
+      translucent: z.boolean().optional(),
     }),
     z.object({
       type: z.literal("component"),
