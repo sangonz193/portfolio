@@ -7,6 +7,7 @@ export const appSchema = z.object({
   name: z.string(),
   icon: windowIconSchema,
   src: z.string(),
+  translucent: z.boolean().optional(),
   infoWindow: windowConfigSchema.optional(),
   initialSize: z
     .object({

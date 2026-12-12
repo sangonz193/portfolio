@@ -80,6 +80,7 @@ export const WindowFrame = observer(({ window }: Props) => {
   }
 
   const { order, focused, positioning, maximized, minimized, fullscreen } = window
+  const { content } = window.config
 
   useEffect(() => {
     ref.current?.style.setProperty(
@@ -102,9 +103,12 @@ export const WindowFrame = observer(({ window }: Props) => {
       id={window.frameId}
       ref={ref}
       className={cn(
-        "window-frame absolute touch-manipulation overflow-hidden rounded-[14px] bg-[#11161b] shadow-[0_28px_90px_rgb(0_0_0/0.58)] ring-1 ring-white/[0.08] transition-[box-shadow,filter,opacity] duration-300 @container [backface-visibility:hidden]",
+        "window-frame absolute touch-manipulation overflow-hidden rounded-[14px] shadow-[0_28px_90px_rgb(0_0_0/0.58)] ring-1 ring-white/[0.08] transition-[box-shadow,filter,opacity] duration-300 @container [backface-visibility:hidden]",
         appearIn && "animate-in",
         focused ? "window-frame--focused" : "window-frame--unfocused",
+        content.type === "url" && content.translucent
+          ? "window-frame--translucent"
+          : "bg-[#11161b]",
         shownMaximized && "window-frame--maximized",
         transitioning && "window-frame--transitioning",
         (shownMaximized || fullscreen) && "window-frame--edge-to-edge rounded-none shadow-none ring-0",

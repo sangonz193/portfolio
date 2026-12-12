@@ -35,6 +35,7 @@ export const windowsStore = makeAutoObservable({
       content: {
         type: "url",
         src: app.src,
+        translucent: app.translucent,
       },
       icon: app.icon,
       minSize: {

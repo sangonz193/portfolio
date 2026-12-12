@@ -34,8 +34,11 @@
 }
 
 .window-frame--unfocused {
-  filter: saturate(0.78) brightness(0.78);
   box-shadow: 0 22px 64px rgb(0 0 0 / 0.46);
+}
+
+.window-frame--unfocused:not(.window-frame--translucent) {
+  filter: saturate(0.78) brightness(0.78);
 }
 
 .window-frame-content {
@@ -44,6 +47,26 @@
   border-radius: 0 0 0.6rem 0.6rem;
   background: #1a2026;
   box-shadow: inset 0 1px 0 rgb(26 31 36 / 0.12);
+}
+
+.window-frame--translucent {
+  --window-frame-tint: 26 32 38;
+  --window-frame-tint-opacity: 0.76;
+}
+
+.window-frame--translucent.window-frame--focused {
+  background: rgb(var(--window-frame-tint) / var(--window-frame-tint-opacity));
+  backdrop-filter: blur(20px);
+}
+
+.window-frame--translucent.window-frame--unfocused {
+  background: rgb(var(--window-frame-tint));
+}
+
+.window-frame--translucent .window-frame-content {
+  margin: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .window-frame--maximized {
