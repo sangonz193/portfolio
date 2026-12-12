@@ -57,30 +57,24 @@ export class WindowStore {
       Math.min(this._preferredPositioning.width, window.innerWidth - 2 * 30),
     )
 
+    const desktopHeight = window.innerHeight - safeAreaStore.insets.bottom
     this._preferredPositioning.height = Math.max(
       config.minSize.height,
-      Math.min(
-        this._preferredPositioning.height,
-        window.innerHeight - 2 * 30 - safeAreaStore.insets.bottom,
-      ),
+      Math.min(this._preferredPositioning.height, desktopHeight - 2 * 30),
     )
 
     const cascade = ((this.id - 1) % 4) * 26
-    this._preferredPositioning.x = Math.max(
-      18,
+    this._preferredPositioning.x = clamp(
       Math.round(
         (window.innerWidth - this._preferredPositioning.width) / 2 + cascade,
       ),
-    )
-    this._preferredPositioning.y = Math.max(
       18,
-      Math.round(
-        (window.innerHeight -
-          safeAreaStore.insets.bottom -
-          this._preferredPositioning.height) /
-          2 +
-          cascade,
-      ),
+      Math.max(0, window.innerWidth - this._preferredPositioning.width),
+    )
+    this._preferredPositioning.y = clamp(
+      Math.round((desktopHeight - this._preferredPositioning.height) / 2 + cascade),
+      18,
+      Math.max(0, desktopHeight - this._preferredPositioning.height),
     )
 
     makeAutoObservable(this)
